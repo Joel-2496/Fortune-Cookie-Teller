@@ -9,4 +9,4 @@ Fortune_List=[
     "The spirits are very displeased today. They will do their best to make your life difficult."
 ]
 
-print(random.choice(Fortune_List))
+Fortune=random.choice(Fortune_List)
