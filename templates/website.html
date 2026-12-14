@@ -26,9 +26,18 @@
     <body class="text-center bg-pink-100"   >
         <div class="fortunebox">
         <h1 class = "text-black text-5xl font-semibold pd-20">Your Fortune Awaits</h1>
-        <img src="Fortune cookie.png" alt="Fortune Cookie" class="w-64 mx-auto mt-5">
+        <img src="/static/Fortune cookie.png" alt="Fortune Cookie" class="w-64 mx-auto mt-5">
         <p class = "text-black mt-4 pd-10">Click the button below to reveal your fortune!</p>
-        <button type="button" onclick=" " class="bg-pink-500 hover:bg-pink-700 text-white font-bold py-2 px-4 rounded mt-5 ">Click Me!</button>
+        <button type="button" onclick="generateFortune()" class="bg-pink-500 hover:bg-pink-700 text-white font-bold py-2 px-4 rounded mt-5 ">Click Me!</button>
+        <p id="fortune" class = "text-black mt-4 pd-10" ></p>
         </div>
     </body>
+    <script>
+    async function generateFortune() {
+        const response = await fetch('/fortune');
+        const data = await response.json();
+
+        document.getElementById('fortune').textContent = data.fortune;
+    }
+    </script>
 </html>
